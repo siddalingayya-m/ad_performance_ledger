@@ -53,7 +53,7 @@ The **Ledger** menu: Refresh data · Rebuild views · Save a copy of the Channel
 7. **Draw the views** from one small daily table (date × sub-channel × product), so every dropdown change redraws in seconds.
 
 ### Built to be checked
-- **992 automated checks.**
+- **994 automated checks.**
   - Every Channel Report number and every worked formula example on Home (5 periods × all / P1 / P2) is compared with sums worked out separately, in another language, straight from the raw CSVs.
   - The sheet code runs end to end against a stand-in for Google Sheets.
   - The web preview is clicked through.

@@ -450,7 +450,8 @@ var Layout = (function () {
     settings = settings || Core.defaultSettings();
     var n = 4, rows = titleRows(T.home.replace('Home', LEDGER.name), 'One sheet for ad spend, leads, calls and sales across Google, Bing and Meta. All data is made up (Brand Z).', n);
     rows.push(blankRow(n));
-    var body = { color: C.ink, wrap: true };
+    // one line each, running across the empty columns B–C (column A is narrow since the formulas table was added)
+    var body = { color: C.ink, wrap: false };
     rows.push(fill([cell('What it does', '', SECTION)], n));
     [
       'Brings spend from three ad platforms and every lead, call and sale into one place.',
