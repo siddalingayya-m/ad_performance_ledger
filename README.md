@@ -7,7 +7,7 @@ It imports the raw exports, puts every row under one sub-channel, works out ever
 > All numbers below come from a sample dataset for a sample brand, "Brand Z", which sells two products (P1, P2) through lead forms and calls. No real company data is used anywhere.
 
 ## Try it
-1. **In your browser, no sign-in (10 seconds):** ADD_VERCEL_LINK
+1. **In your browser, no sign-in (10 seconds):** https://ad-performance-ledger.vercel.app
    A faithful preview of the sheet: switch tabs, change the dropdowns, open the channel ribbon.
 2. **See the real Google Sheet:** https://docs.google.com/spreadsheets/d/1GhHztFcHkkEoO9-eCVmGki9FmUkiQxr6zmueykseS5w/edit?usp=sharing
    Every tab is already built. Just look around.
@@ -53,7 +53,7 @@ The **Ledger** menu: Refresh data · Rebuild views · Save a copy of the Channel
 7. **Draw the views** from one small daily table (date × sub-channel × product), so every dropdown change redraws in seconds.
 
 ### Built to be checked
-- **987 automated checks.**
+- **992 automated checks.**
   - Every Channel Report number and every worked formula example on Home (5 periods × all / P1 / P2) is compared with sums worked out separately, in another language, straight from the raw CSVs.
   - The sheet code runs end to end against a stand-in for Google Sheets.
   - The web preview is clicked through.

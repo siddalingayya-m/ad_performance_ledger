@@ -75,6 +75,18 @@ ok(/<option selected>P1</.test(wrap.innerHTML), 'product choice kept');
   ok(k !== 'summary' || wrap.innerHTML.indexOf('Headlines') > 0, 'Leadership Summary drawn');
 });
 
+// phone width: narrower frozen name column and slimmer row numbers; laptop unchanged
+function tabBtn(k) { return (tabs.found['button[data-tab]'] || []).filter(function (b) { return b.dataset.tab === LEDGER.tabs[k]; })[0]; }
+window.innerWidth = 375; tabBtn('report').handlers.click();
+ok(wrap.innerHTML.indexOf('<table class="grid phone"><colgroup><col style="width:26px"><col style="width:118px">') === 0, 'phone: name column 118px, row numbers 26px');
+ok(/class="frzc[^"]*" style="[^"]*left:26px/.test(wrap.innerHTML), 'phone: frozen column sits right after the row numbers');
+ok((wrap.innerHTML.match(/₹[0-9,]+/g) || []).length > 20, 'phone: numbers still drawn');
+tabBtn('home').handlers.click();
+ok(wrap.innerHTML.indexOf('<col style="width:26px"><col style="width:190px">') > 0, 'phone: Home (no frozen column) keeps its widths');
+window.innerWidth = 1280; tabBtn('report').handlers.click();
+ok(wrap.innerHTML.indexOf('<table class="grid"><colgroup><col style="width:38px"><col style="width:' + Layout.REPORT_COLS[0].width + 'px">') === 0, 'laptop: original widths');
+delete window.innerWidth;
+
 // menu: save a copy, then open it
 var drop = els.ledgerDrop;
 ok(typeof drop.handlers.click === 'function', 'Ledger menu works');

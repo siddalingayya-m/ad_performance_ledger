@@ -75,10 +75,18 @@
     return out.join('');
   }
 
+  // phones: slimmer row numbers and a narrower frozen name column, so the numbers show without swiping
+  var PHONE_NAME_COL = 118;
+  function isPhone() { return typeof window.innerWidth === 'number' && window.innerWidth < 600; }
+  var wasPhone = isPhone();
+  if (window.addEventListener) window.addEventListener('resize', function () { if (isPhone() !== wasPhone) { wasPhone = isPhone(); draw(); } });
+
   function draw() {
     var page = pageFor(current);
-    var N = page.widths.length, html = ['<table class="grid"><colgroup><col style="width:38px">'];
-    page.widths.forEach(function (w) { html.push('<col style="width:' + w + 'px">'); });
+    var phone = isPhone(), rhW = phone ? 26 : 38, widths = page.widths.slice();
+    if (phone && page.freezeCols) widths[0] = Math.min(widths[0], PHONE_NAME_COL);
+    var N = widths.length, html = ['<table class="grid' + (phone ? ' phone' : '') + '"><colgroup><col style="width:' + rhW + 'px">'];
+    widths.forEach(function (w) { html.push('<col style="width:' + w + 'px">'); });
     html.push('</colgroup><thead><tr><td class="rh"></td>');
     for (var c = 0; c < N; c++) html.push('<td>' + colName(c) + '</td>');
     html.push('</tr></thead><tbody>');
@@ -107,7 +115,7 @@
         if (s.wrap) cls.push('wrap');
         if (!s.wrap && typeof cl.v === 'string' && cl.v && (s.align || 'left') === 'left' && nextEmpty(row, c)) cls.push('overflow');
         if (frozenRow) { cls.push('frz'); css.push('top:' + tops[r] + 'px'); }
-        if (page.freezeCols && c < page.freezeCols) cls.push('frzc');
+        if (page.freezeCols && c < page.freezeCols) { cls.push('frzc'); css.push('left:' + rhW + 'px'); }
         var key = (r + 1) + ':' + (c + 1), inner;
         if (controls[key]) {
           var ct = controls[key];
