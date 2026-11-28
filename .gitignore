@@ -1,0 +1,25 @@
+# Private working notes (never publish)
+BRIEF.md
+CHANGELOG.md
+CLAUDE.md
+specs/
+prompts/
+reference/
+*PRIVATE*
+*Career_Master_File*
+00_START_HERE*
+
+# Local-only build output (made by scripts/build.rb; index.html is the published copy)
+preview/data.js
+preview/standalone.html
+tests/expected.js
+
+# Secrets and local settings
+.env
+.env.*
+*.pem
+.claude/
+
+# System clutter
+.DS_Store
+apps-script/Ledger_copy_me.txt

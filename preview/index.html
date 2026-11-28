@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad Performance Ledger - preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Lexend, system-ui, sans-serif; background: #F1F3F2; color: #1F2623; height: 100vh; display: flex; flex-direction: column; }
+  .chrome { background: #fff; border-bottom: 1px solid #DDE3E0; padding: 8px 14px 4px; }
+  .doc { font-size: 17px; }
+  .doc small { color: #515D58; font-size: 11px; margin-left: 8px; }
+  .menus { display: flex; gap: 14px; font-size: 13px; color: #444; padding: 6px 0 2px; position: relative; }
+  .menus span { padding: 2px 6px; border-radius: 4px; }
+  .menus .ledger { cursor: pointer; font-weight: 600; color: #1E4D40; }
+  .menus .ledger:hover, .menus .ledger.open { background: #E6EFEB; }
+  .dropdown { display: none; position: absolute; top: 28px; left: 0; background: #fff; border: 1px solid #DDE3E0; border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,.12); padding: 6px 0; min-width: 260px; z-index: 30; }
+  .dropdown div { padding: 7px 16px; font-size: 13px; cursor: pointer; }
+  .dropdown div:hover { background: #F3F5F4; }
+  .dropdown hr { border: 0; border-top: 1px solid #DDE3E0; margin: 4px 0; }
+  .grid-wrap { flex: 1; overflow: auto; background: #fff; position: relative; }
+  table.grid { border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 13px; }
+  .grid td { border-right: 1px solid transparent; border-bottom: 1px solid transparent; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: clip; height: 22px; }
+  .grid td.wrap { white-space: normal; }
+  .grid td.overflow { overflow: visible; position: relative; z-index: 1; }
+  .grid .rh { position: sticky; left: 0; z-index: 4; background: #F8F9FA; color: #666; font-size: 10px; text-align: center; border-right: 1px solid #DDE3E0 !important; width: 38px; padding: 0; }
+  .grid thead td { position: sticky; top: 0; z-index: 5; background: #F8F9FA; color: #666; font-size: 10px; text-align: center; border-bottom: 1px solid #DDE3E0; height: 20px; }
+  .grid thead td.rh { z-index: 6; }
+  .grid td.frz { position: sticky; z-index: 3; }
+  .grid td.frzc { position: sticky; left: 38px; z-index: 2; }
+  .grid td.frz.frzc { z-index: 4; }
+  .grid select { font: inherit; font-weight: 600; width: 100%; border: 1px solid #DDE3E0; border-radius: 3px; background: #fff; color: #1F2623; padding: 1px 2px; height: 20px; }
+  .grid a { color: inherit; cursor: pointer; }
+  .tabs { display: flex; gap: 2px; background: #F1F3F2; border-top: 1px solid #DDE3E0; padding: 0 8px; overflow-x: auto; flex: none; }
+  .tabs button { font: inherit; font-size: 12px; border: 0; background: transparent; padding: 8px 14px; color: #555; cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; }
+  .tabs button.on { background: #fff; color: #1E4D40; font-weight: 600; border-bottom-color: #1E4D40; }
+  .tabs button.soon { color: #6F7A75; cursor: default; }
+  .tabs button.data { color: #515D58; font-size: 11px; }
+  .charts { display: flex; flex-wrap: wrap; gap: 18px; padding: 18px 18px 30px 56px; }
+  .chart.wide { width: 100%; max-width: 1000px; }
+  .ctitle { font-size: 13px; font-weight: 600; color: #1E4D40; margin: 0 0 8px; }
+  .cnote { display: block; font-weight: 400; color: #515D58; font-size: 12px; margin-top: 2px; }
+  .topbar { background: #1E4D40; color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 9px 14px; flex: none; }
+  .topbar .what { font-size: 13px; flex: 1 1 260px; }
+  .topbar .what b { font-weight: 600; }
+  .topbar .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .topbar a { font-size: 12px; text-decoration: none; padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,.55); color: #fff; white-space: nowrap; }
+  .topbar a.primary { background: #fff; color: #1E4D40; border-color: #fff; font-weight: 600; }
+  .topbar a:hover { background: rgba(255,255,255,.14); }
+  .topbar a.primary:hover { background: #E6EFEB; }
+  .toast { position: fixed; right: 18px; bottom: 54px; background: #1F2623; color: #fff; padding: 10px 14px; border-radius: 6px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.on { opacity: .95; }
+</style>
+</head>
+<body>
+<div class="topbar" id="topbar">
+  <div class="what"><b>Ad Performance Ledger</b> · a working preview of the Google Sheet. Made-up data, no sign-in.</div>
+  <div class="links">
+    <a class="primary" href="https://docs.google.com/spreadsheets/d/1GhHztFcHkkEoO9-eCVmGki9FmUkiQxr6zmueykseS5w/edit?usp=sharing" target="_blank" rel="noopener">Open the demo sheet ↗</a>
+    <a href="https://docs.google.com/spreadsheets/d/1GhHztFcHkkEoO9-eCVmGki9FmUkiQxr6zmueykseS5w/copy" target="_blank" rel="noopener">Make your own copy</a>
+    <a href="https://github.com/siddalingayya-m/ad_performance_ledger" target="_blank" rel="noopener">Code on GitHub</a>
+  </div>
+</div>
+<div class="chrome">
+  <div class="doc">Ad Performance Ledger <small>preview of the Google Sheet, made-up data</small></div>
+  <div class="menus">
+    <span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Format</span><span>Data</span><span>Tools</span><span>Extensions</span>
+    <span class="ledger" id="ledgerMenu">Ledger</span>
+    <div class="dropdown" id="ledgerDrop">
+      <div data-act="refresh">Refresh data</div>
+      <div data-act="rebuild">Rebuild views</div>
+      <hr>
+      <div data-act="save">Save a copy of the Channel Report</div>
+      <div data-act="ribbon">Channel ribbon (chart)</div>
+      <hr>
+      <div data-act="reset">Reset demo</div>
+      <div data-act="help">Help</div>
+    </div>
+  </div>
+</div>
+<div class="grid-wrap" id="wrap"></div>
+<div class="tabs" id="tabs"></div>
+<div class="toast" id="toast"></div>
+<script src="../src/settings.js"></script>
+<script src="../src/core.js"></script>
+<script src="../src/layout.js"></script>
+<script src="data.js"></script>
+<script src="preview.js"></script>
+</body>
+</html>
