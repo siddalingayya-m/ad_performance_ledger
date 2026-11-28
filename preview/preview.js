@@ -85,7 +85,9 @@
     var page = pageFor(current);
     var phone = isPhone(), rhW = phone ? 26 : 38, widths = page.widths.slice();
     if (phone && page.freezeCols) widths[0] = Math.min(widths[0], PHONE_NAME_COL);
-    var N = widths.length, html = ['<table class="grid' + (phone ? ' phone' : '') + '"><colgroup><col style="width:' + rhW + 'px">'];
+    // an exact table width makes the browser keep the set column widths (otherwise a long note stretches column A)
+    var total = widths.reduce(function (a, w) { return a + w; }, rhW);
+    var N = widths.length, html = ['<table class="grid' + (phone ? ' phone' : '') + '" style="width:' + total + 'px"><colgroup><col style="width:' + rhW + 'px">'];
     widths.forEach(function (w) { html.push('<col style="width:' + w + 'px">'); });
     html.push('</colgroup><thead><tr><td class="rh"></td>');
     for (var c = 0; c < N; c++) html.push('<td>' + colName(c) + '</td>');
